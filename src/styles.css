@@ -1,0 +1,14 @@
+:root {
+  --paper: #f3e7d4;
+  --wine: #6b1522;
+  --pine: #2f3d24;
+  --brown: #5a3a20;
+  --ink: #3b2f26;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); }
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
