@@ -16,6 +16,8 @@ export class App {
   protected readonly music = inject(MusicService);
   protected readonly mapSrc = inject(DomSanitizer).bypassSecurityTrustResourceUrl(LINKS.embed);
   protected readonly opened = signal(false);
+  /** shown ~1.5s after opening if the phone blocked the music (e.g. iPhone) */
+  protected readonly showHint = signal(false);
 
   constructor() {
     // always start at the top, even after a refresh
@@ -59,5 +61,6 @@ export class App {
     this.opened.set(true);
     this.music.start();
     window.scrollTo(0, 0);
+    window.setTimeout(() => this.showHint.set(true), 1500);
   }
 }
