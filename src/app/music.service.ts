@@ -56,6 +56,12 @@ export class MusicService {
       if (this.sc && this.scReady) this.sc.play();
       else this.scPlayWhenReady = true; // widget still loading: play as soon as it is ready
       this.playing.set(true);
+      // iPhones refuse to let a page start a SoundCloud embed from its own button.
+      // If nothing is playing shortly after the tap, show the SoundCloud player so
+      // the guest can press its own play button (that tap is always allowed).
+      window.setTimeout(() => {
+        if (this.playing() && !this.scPlaying) this.showScPlayer(true);
+      }, 1500);
       return;
     }
 
@@ -95,6 +101,16 @@ export class MusicService {
 
   // ---------- SoundCloud ----------
   private scPlayWhenReady = false;
+  private scPlaying = false;
+  private scFrame?: HTMLIFrameElement;
+
+  private showScPlayer(visible: boolean): void {
+    const f = this.scFrame;
+    if (!f) return;
+    f.style.cssText = visible
+      ? 'position:fixed;left:12px;right:72px;bottom:12px;height:80px;width:auto;z-index:45;border:0;border-radius:12px;box-shadow:0 4px 16px rgba(59,47,38,.3)'
+      : 'position:fixed;bottom:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0';
+  }
 
   private async loadSoundCloud(): Promise<void> {
     await new Promise<void>((resolve, reject) => {
@@ -118,6 +134,7 @@ export class MusicService {
       'https://w.soundcloud.com/player/?url=' + encodeURIComponent(EVENT.soundcloudUrl) +
       '&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false';
     document.body.appendChild(iframe);
+    this.scFrame = iframe;
 
     this.sc = SC.Widget(iframe);
     this.sc.bind(SC.Widget.Events.READY, () => {
@@ -125,8 +142,13 @@ export class MusicService {
       this.sc.setVolume(55);
       if (this.scPlayWhenReady) this.sc.play();
     });
-    // loop the track / playlist forever
-    // (a playlist URL, '/sets/', moves on to its next track by itself)
+    this.sc.bind(SC.Widget.Events.PLAY, () => {
+      this.scPlaying = true;
+      this.playing.set(true);
+      this.showScPlayer(false);
+    });
+    this.sc.bind(SC.Widget.Events.PAUSE, () => (this.scPlaying = false));
+    // loop a single track forever (a playlist, '/sets/', moves on by itself)
     if (!EVENT.soundcloudUrl.includes('/sets/')) {
       this.sc.bind(SC.Widget.Events.FINISH, () => {
         this.sc.seekTo(0);
