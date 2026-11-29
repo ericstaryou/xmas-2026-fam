@@ -57,6 +57,12 @@ export class App {
     },
   ];
 
+  protected readonly bring = [
+    { icon: '🏊', title: 'Swimwear & a change of clothes', text: 'We’ll be swimming with the little boy, so come ready to get wet!' },
+    { icon: '🍪', title: 'Some light snacks', text: 'Only if you want to. Nibbles to share are always welcome.' },
+    { icon: '🎄', title: 'Your holiday spirit!', text: 'Bring the smiles, the laughter and the Christmas cheer.' },
+  ];
+
   protected open(): void {
     this.opened.set(true);
     this.music.start();
