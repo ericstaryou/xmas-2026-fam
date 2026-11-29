@@ -9,7 +9,7 @@
   </div>
 }
 
-@if (opened() && showHint() && !music.everPlayed()) {
+@if (opened() && showHint() && !music.everPlayed() && !music.playing()) {
   <div class="play-hint" aria-hidden="true">
     <span class="bubble">Play me! ♪</span>
     <svg class="pointer" viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M12 21 4 11h5V3h6v8h5z"/></svg>
@@ -20,7 +20,7 @@
   class="music-toggle"
   type="button"
   [class.on]="music.playing()"
-  [class.jump]="opened() && showHint() && !music.everPlayed()"
+  [class.jump]="opened() && showHint() && !music.everPlayed() && !music.playing()"
   [attr.aria-label]="music.playing() ? 'Pause music' : 'Play music'"
   (click)="music.toggle()"
 >

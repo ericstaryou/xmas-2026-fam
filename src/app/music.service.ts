@@ -128,7 +128,8 @@ export class MusicService {
     });
     this.sc.bind(SC.Widget.Events.PLAY, () => {
       this.playing.set(true);
-      this.everPlayed.set(true);
+      // iOS can fire a brief PLAY then pause again; only count it once it keeps playing
+      window.setTimeout(() => this.playing() && this.everPlayed.set(true), 2500);
     });
     this.sc.bind(SC.Widget.Events.PAUSE, () => this.playing.set(false));
     // loop a single track forever (a playlist, '/sets/', moves on by itself)
