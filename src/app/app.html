@@ -1,188 +1,20 @@
 @if (!opened()) {
-  <div class="gate">
-    <div class="gate-inner">
-      <p class="gate-small">You’re invited</p>
-      <h1 class="script gate-title">Christmas Eve<br>Dinner</h1>
-      <button class="gate-btn" type="button" (click)="open()">Open invitation</button>
-      <p class="gate-hint">♪ Best enjoyed with sound on</p>
-    </div>
-  </div>
+  <app-gate (open)="open()" />
 }
 
-@if (opened() && showHint() && !music.everPlayed() && !music.playing()) {
-  <div class="play-hint" aria-hidden="true">
-    <span class="bubble">Play me! ♪</span>
-    <svg class="pointer" viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M12 21 4 11h5V3h6v8h5z"/></svg>
-  </div>
-}
-
-<button
-  class="music-toggle"
-  type="button"
-  [class.on]="music.playing()"
-  [class.jump]="opened() && showHint() && !music.everPlayed() && !music.playing()"
-  [attr.aria-label]="music.playing() ? 'Pause music' : 'Play music'"
-  (click)="music.toggle()"
->
-  @if (music.playing()) {
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 18V6l9-2v12.2A2.8 2.8 0 1 1 16 14V7.3L11 8.4V18a3 3 0 1 1-2-2.8z"/></svg>
-  } @else {
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 18V6l9-2v12.2A2.8 2.8 0 1 1 16 14V7.3L11 8.4V18a3 3 0 1 1-2-2.8z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 3l18 18"/></svg>
-  }
-</button>
+<app-music-toggle [opened]="opened()" />
 
 <main class="page">
-  <!-- ============ THE INVITATION ============ -->
-  <section class="hero">
-    <img class="art tl" src="assets/corner-tl.png" alt="">
-    <img class="art tr" src="assets/corner-tr.png" alt="">
-    <img class="art bl" src="assets/corner-bl.png" alt="">
-    <img class="art br" src="assets/corner-br.png" alt="">
-    <img class="art sprig" src="assets/sprig.png" alt="">
-    <div class="rule top"></div>
+  <app-hero />
 
-    <h1 class="script title">Christmas Eve<br><span>Dinner</span></h1>
-    <p class="tagline">{{ event.tagline }}</p>
-
-    <img class="tree" src="assets/tree.jpg" alt="A decorated Christmas tree with presents, a lantern and a rocking horse">
-
-    <div class="details">
-      <div class="detail">
-        <h2>Date</h2>
-        <p>24<sup>th</sup> December 2026</p>
-      </div>
-      <div class="detail">
-        <h2>Time</h2>
-        <p>{{ event.timeLabel }}</p>
-      </div>
-      <div class="detail">
-        <h2>Location</h2>
-        <p>{{ event.building }}</p>
-      </div>
-    </div>
-
-    <div class="dress">
-      <h2>Dress code :</h2>
-      <div class="dots">
-        @for (c of event.dressCode; track c.name) {
-          <span class="dot" [style.background]="c.color" [attr.title]="c.name"></span>
-        }
-      </div>
-    </div>
-
-    <div class="snow" aria-hidden="true">
-      @for (f of flakes; track $index) {
-        <i [style.left.%]="f.left" [style.--s.px]="f.size" [style.--d.s]="f.dur" [style.--delay.s]="f.delay" [style.--x.px]="f.drift"></i>
-      }
-    </div>
-  </section>
-
-  <!-- ============ MORE DETAILS ============ -->
   <section class="more">
-    <div class="block countdown">
-      <h2 class="script">{{ countdown().over ? 'It’s time!' : 'Counting down' }}</h2>
-      @if (!countdown().over) {
-        <div class="cd-row">
-          @for (p of countdown().parts; track p.l) {
-            <div class="cd-box"><b>{{ p.n }}</b><span>{{ p.l }}</span></div>
-          }
-        </div>
-        <p class="lead">until Christmas Eve dinner</p>
-      } @else if (countdown().live) {
-        <p class="lead">The party is on. Come on in!</p>
-      } @else {
-        <p class="lead">Thank you for celebrating with us.</p>
-      }
-
-      <div class="btn-row">
-        <a class="btn waze" [href]="googleCal" target="_blank" rel="noopener">Google Calendar</a>
-        <button class="btn gmaps" type="button" (click)="downloadIcs()">Apple / Outlook (.ics)</button>
-      </div>
-      <p class="cal-note">Adds 24 Dec, 3pm to your calendar with a reminder the day before.</p>
-    </div>
-
-    <div class="divider" aria-hidden="true"><span></span><i>❄</i><span></span></div>
-
-    <div class="block">
-      <h2 class="script">Getting here</h2>
-      <p class="lead">{{ event.building }}</p>
-
-      <div class="btn-row">
-        <a class="btn waze" [href]="links.waze" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2.5c-4.7 0-8.5 3.6-8.5 8.1 0 1.6.5 3.1 1.3 4.3-.3 1-.9 2.2-1.9 3 1.8.2 3.2-.3 4.2-1 1.1.6 2.3.9 3.6.9h.6c1.3 0 2.5-.3 3.6-.9 1 .7 2.4 1.2 4.2 1-1-.8-1.6-2-1.9-3 .8-1.2 1.3-2.7 1.3-4.3 0-4.5-3.8-8.1-8.5-8.1zM9 10.2a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2zm6 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2zm-6.2 2.2h6.4c-.5 1.3-1.8 2.2-3.2 2.2s-2.7-.9-3.2-2.2z"/></svg>
-          Open in Waze
-        </a>
-        <a class="btn gmaps" [href]="links.googleMaps" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-          Open in Google Maps
-        </a>
-      </div>
-
-      <div class="map">
-        <iframe
-          title="Map to {{ event.building }}"
-          [src]="mapSrc"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-        ></iframe>
-      </div>
-    </div>
-
-    <div class="divider" aria-hidden="true"><span></span><i>❄</i><span></span></div>
-
-    <div class="block">
-      <h2 class="script">Guest entry</h2>
-      <p class="lead">Your QR code is your way in.</p>
-      <p class="body">
-        {{ event.building }} is a guarded residence, so every guest enters with a QR code.
-        I’ll send yours before the day. Here’s how arrival works:
-      </p>
-
-      <ol class="steps">
-        @for (s of steps; track s.title; let i = $index) {
-          <li>
-            <span class="num">{{ i + 1 }}</span>
-            <div>
-              <h3>{{ s.title }}</h3>
-              <p>{{ s.text }}</p>
-            </div>
-          </li>
-        }
-      </ol>
-
-      @if (contact.whatsapp) {
-        <div class="btn-row">
-          <a class="btn waze" [href]="contact.whatsapp" target="_blank" rel="noopener">Message us on WhatsApp</a>
-          <a class="btn gmaps" [href]="contact.sms">Send an SMS</a>
-        </div>
-      }
-
-      <div class="note">
-        <strong>Tip:</strong> turn your screen brightness up when showing the QR, and have it ready before you reach the barrier. Please text us as soon as you’ve parked so you’re not left waiting.
-      </div>
-    </div>
-
-    <div class="divider" aria-hidden="true"><span></span><i>❄</i><span></span></div>
-
-    <div class="block">
-      <h2 class="script">What to bring</h2>
-      <ul class="bring">
-        @for (b of bring; track b.title) {
-          <li>
-            <span class="icon" aria-hidden="true">{{ b.icon }}</span>
-            <div>
-              <h3>{{ b.title }}</h3>
-              <p>{{ b.text }}</p>
-            </div>
-          </li>
-        }
-      </ul>
-    </div>
-
-    <footer class="foot">
-      <p class="script">Merry Christmas</p>
-      <p class="small">We can’t wait to celebrate with you.</p>
-    </footer>
+    <app-countdown />
+    <app-divider />
+    <app-directions />
+    <app-divider />
+    <app-guest-entry />
+    <app-divider />
+    <app-what-to-bring />
+    <app-site-footer />
   </section>
 </main>

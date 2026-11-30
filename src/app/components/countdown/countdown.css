@@ -1,0 +1,13 @@
+:host { display: block; }
+/* ================= COUNTDOWN / CALENDAR ================= */
+.countdown { padding-top: 34px; }
+.cd-row { display: flex; justify-content: center; gap: 10px; margin: 14px 0 4px; }
+.cd-box {
+  flex: 1; max-width: 100px; padding: 12px 4px 10px; border-radius: 12px;
+  background: var(--wine); color: #fbf1df; box-shadow: 0 4px 12px rgba(107,21,34,.28);
+  display: flex; flex-direction: column; align-items: center;
+}
+.cd-box b { font-family: 'Cormorant SC', serif; font-weight: 700; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.cd-box span { margin-top: 5px; font-family: 'Cormorant SC', serif; font-size: 13px; letter-spacing: .14em; opacity: .85; }
+.cal-note { margin: -6px 0 0; font-style: italic; font-size: 17px; color: var(--brown); }
+@media (max-width: 480px) { .cd-box b { font-size: 28px; } .cd-row { gap: 7px; } }

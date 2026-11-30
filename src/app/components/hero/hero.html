@@ -1,0 +1,43 @@
+<section class="hero">
+  <img class="art tl" src="assets/corner-tl.png" alt="">
+  <img class="art tr" src="assets/corner-tr.png" alt="">
+  <img class="art bl" src="assets/corner-bl.png" alt="">
+  <img class="art br" src="assets/corner-br.png" alt="">
+  <img class="art sprig" src="assets/sprig.png" alt="">
+  <div class="rule top"></div>
+
+  <h1 class="script title">Christmas Eve<br><span>Dinner</span></h1>
+  <p class="tagline">{{ event.tagline }}</p>
+
+  <img class="tree" src="assets/tree.jpg" alt="A decorated Christmas tree with presents, a lantern and a rocking horse">
+
+  <div class="details">
+    <div class="detail">
+      <h2>Date</h2>
+      <p>24<sup>th</sup> December 2026</p>
+    </div>
+    <div class="detail">
+      <h2>Time</h2>
+      <p>{{ event.timeLabel }}</p>
+    </div>
+    <div class="detail">
+      <h2>Location</h2>
+      <p>{{ event.building }}</p>
+    </div>
+  </div>
+
+  <div class="dress">
+    <h2>Dress code :</h2>
+    <div class="dots">
+      @for (c of event.dressCode; track c.name) {
+        <span class="dot" [style.background]="c.color" [attr.title]="c.name"></span>
+      }
+    </div>
+  </div>
+
+  <div class="snow" aria-hidden="true">
+    @for (f of flakes; track $index) {
+      <i [style.left.%]="f.left" [style.--s.px]="f.size" [style.--d.s]="f.dur" [style.--delay.s]="f.delay" [style.--x.px]="f.drift"></i>
+    }
+  </div>
+</section>

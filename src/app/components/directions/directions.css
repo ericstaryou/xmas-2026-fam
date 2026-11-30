@@ -1,0 +1,3 @@
+:host { display: block; }
+.map { border: 6px solid #fbf3e4; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 16px rgba(59,47,38,.2); line-height: 0; }
+.map iframe { width: 100%; height: 280px; border: 0; filter: sepia(.25) saturate(.9); }

@@ -1,0 +1,21 @@
+@if (hinting()) {
+  <div class="play-hint" aria-hidden="true">
+    <span class="bubble">Play me! ♪</span>
+    <svg class="pointer" viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M12 21 4 11h5V3h6v8h5z"/></svg>
+  </div>
+}
+
+<button
+  class="music-toggle"
+  type="button"
+  [class.on]="music.playing()"
+  [class.jump]="hinting()"
+  [attr.aria-label]="music.playing() ? 'Pause music' : 'Play music'"
+  (click)="music.toggle()"
+>
+  @if (music.playing()) {
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 18V6l9-2v12.2A2.8 2.8 0 1 1 16 14V7.3L11 8.4V18a3 3 0 1 1-2-2.8z"/></svg>
+  } @else {
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 18V6l9-2v12.2A2.8 2.8 0 1 1 16 14V7.3L11 8.4V18a3 3 0 1 1-2-2.8z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 3l18 18"/></svg>
+  }
+</button>

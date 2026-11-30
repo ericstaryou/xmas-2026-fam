@@ -1,0 +1,21 @@
+<div class="block countdown">
+  <h2 class="script">{{ countdown().over ? 'It’s time!' : 'Counting down' }}</h2>
+  @if (!countdown().over) {
+    <div class="cd-row">
+      @for (p of countdown().parts; track p.l) {
+        <div class="cd-box"><b>{{ p.n }}</b><span>{{ p.l }}</span></div>
+      }
+    </div>
+    <p class="lead">until Christmas Eve dinner</p>
+  } @else if (countdown().live) {
+    <p class="lead">The party is on. Come on in!</p>
+  } @else {
+    <p class="lead">Thank you for celebrating with us.</p>
+  }
+
+  <div class="btn-row">
+    <a class="btn waze" [href]="googleCal" target="_blank" rel="noopener">Google Calendar</a>
+    <button class="btn gmaps" type="button" (click)="downloadIcs()">Apple / Outlook (.ics)</button>
+  </div>
+  <p class="cal-note">Adds 24 Dec, 3pm to your calendar with a reminder the day before.</p>
+</div>

@@ -12,3 +12,27 @@ body {
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
+
+/* ---- shared building blocks used by several components ---- */
+.script { font-family: 'Pinyon Script', cursive; font-weight: 400; color: var(--wine); margin: 0; }
+.block { padding: 28px 0 8px; text-align: center; }
+.block h2.script { font-size: 52px; line-height: 1.1; }
+.lead { font-family: 'Cormorant SC', serif; font-weight: 600; letter-spacing: .14em; color: var(--pine); margin: 6px 0 18px; font-size: 17px; }
+.body { margin: 0 auto 22px; max-width: 520px; font-size: 20px; line-height: 1.45; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 20px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  font-family: 'Cormorant SC', serif; font-weight: 700; letter-spacing: .08em; font-size: 17px;
+  padding: 13px 24px; border-radius: 999px; transition: transform .15s, box-shadow .15s;
+  box-shadow: 0 3px 10px rgba(59,47,38,.18);
+}
+button.btn { border: 0; cursor: pointer; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(59,47,38,.22); }
+.waze { background: var(--wine); color: #fbf1df; }
+.gmaps { background: var(--pine); color: #fbf1df; }
+
+@media (max-width: 480px) {
+  .block h2.script { font-size: 44px; }
+  .btn { width: 100%; justify-content: center; }
+}

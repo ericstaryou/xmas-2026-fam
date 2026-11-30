@@ -1,0 +1,11 @@
+:host { display: block; }
+/* ================= WHAT TO BRING ================= */
+.bring { list-style: none; padding: 0; margin: 18px 0 0; text-align: left; display: grid; gap: 14px; }
+.bring li {
+  display: flex; gap: 16px; align-items: center;
+  background: rgba(255, 250, 240, .6); border: 1px solid rgba(47,61,36,.22);
+  border-radius: 12px; padding: 14px 18px;
+}
+.bring .icon { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; background: rgba(47,61,36,.1); }
+.bring h3 { margin: 0 0 2px; font-family: 'Cormorant SC', serif; font-weight: 700; font-size: 19px; letter-spacing: .05em; color: var(--pine); }
+.bring p { margin: 0; font-size: 19px; line-height: 1.35; }

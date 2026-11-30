@@ -1,0 +1,14 @@
+<div class="block">
+  <h2 class="script">What to bring</h2>
+  <ul class="bring">
+    @for (b of bring; track b.title) {
+      <li>
+        <span class="icon" aria-hidden="true">{{ b.icon }}</span>
+        <div>
+          <h3>{{ b.title }}</h3>
+          <p>{{ b.text }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+</div>

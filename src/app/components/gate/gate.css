@@ -1,0 +1,18 @@
+:host { display: block; }
+.gate {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 40%, #f8efdf, #ecdcc0);
+  animation: none;
+}
+.gate-inner { text-align: center; padding: 24px; }
+.gate-small { font-family: 'Cormorant SC', serif; font-weight: 700; letter-spacing: .3em; color: var(--pine); margin: 0 0 8px; font-size: 15px; }
+.gate-title { font-size: clamp(54px, 15vw, 92px); line-height: 1.02; }
+.gate-btn {
+  margin-top: 34px; cursor: pointer; border: 0;
+  font-family: 'Cormorant SC', serif; font-weight: 700; letter-spacing: .12em; font-size: 18px;
+  color: #fbf1df; background: var(--wine); padding: 15px 34px; border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(107,21,34,.35); transition: transform .15s;
+}
+.gate-btn:hover { transform: translateY(-2px) scale(1.02); }
+.gate-hint { margin: 16px 0 0; font-style: italic; color: var(--brown); font-size: 17px; }
+.gate { overflow: hidden; touch-action: none; }

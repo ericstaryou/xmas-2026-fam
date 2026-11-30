@@ -1,0 +1,4 @@
+:host { display: block; }
+.foot { text-align: center; margin-top: 38px; }
+.foot .script { font-size: 46px; }
+.foot .small { margin: 4px 0 0; font-style: italic; font-size: 19px; color: var(--brown); }

@@ -1,0 +1,31 @@
+<div class="block">
+  <h2 class="script">Guest entry</h2>
+  <p class="lead">Your QR code is your way in.</p>
+  <p class="body">
+    {{ event.building }} is a guarded residence, so every guest enters with a QR code.
+    I’ll send yours before the day. Here’s how arrival works:
+  </p>
+
+  <ol class="steps">
+    @for (s of steps; track s.title; let i = $index) {
+      <li>
+        <span class="num">{{ i + 1 }}</span>
+        <div>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+
+  @if (contact.whatsapp) {
+    <div class="btn-row">
+      <a class="btn waze" [href]="contact.whatsapp" target="_blank" rel="noopener">Message us on WhatsApp</a>
+      <a class="btn gmaps" [href]="contact.sms">Send an SMS</a>
+    </div>
+  }
+
+  <div class="note">
+    <strong>Tip:</strong> turn your screen brightness up when showing the QR, and have it ready before you reach the barrier. Please text us as soon as you’ve parked so you’re not left waiting.
+  </div>
+</div>
