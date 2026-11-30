@@ -10,6 +10,11 @@ export const EVENT = {
   tagline: 'Join us for a cozy holiday gathering.',
   dateLabel: '24th December 2026',
   timeLabel: '3pm onwards',
+
+  // exact start used by the countdown and calendar (Malaysia time, UTC+8)
+  startISO: '2026-12-24T15:00:00+08:00',
+  // the calendar entry needs an end time; "3pm onwards" has none, so assume this many hours
+  durationHours: 6,
   building: 'SkyVogue Residence',
 
   // --- map settings ---
@@ -51,4 +56,46 @@ export const LINKS = {
 export const CONTACT = {
   whatsapp: EVENT.contactNumber ? `https://wa.me/${EVENT.contactNumber}?text=${encodeURIComponent('Hi! I have parked at level ')}` : '',
   sms: EVENT.contactNumber ? `sms:+${EVENT.contactNumber}?&body=${encodeURIComponent('Hi! I have parked at level ')}` : '',
+};
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const toCal = (d: Date) =>
+  `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
+
+const START = new Date(EVENT.startISO);
+const END = new Date(START.getTime() + EVENT.durationHours * 3600_000);
+const DESC = 'Cozy holiday gathering. Dress code: burgundy, forest green, chocolate brown. Bring swimwear and a change of clothes. A guest QR code will be sent to you for entry.';
+
+export const START_TIME = START.getTime();
+export const END_TIME = END.getTime();
+
+export const CALENDAR = {
+  google:
+    'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    `&text=${encodeURIComponent(EVENT.title)}` +
+    `&dates=${toCal(START)}/${toCal(END)}` +
+    `&details=${encodeURIComponent(DESC)}` +
+    `&location=${encodeURIComponent(EVENT.building)}`,
+  ics: () =>
+    [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Christmas Eve Dinner//EN',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      `UID:xmas-eve-dinner-${toCal(START)}@invite`,
+      `DTSTAMP:${toCal(new Date())}`,
+      `DTSTART:${toCal(START)}`,
+      `DTEND:${toCal(END)}`,
+      `SUMMARY:${EVENT.title}`,
+      `LOCATION:${EVENT.building}`,
+      `DESCRIPTION:${DESC}`,
+      'BEGIN:VALARM',
+      'TRIGGER:-P1D',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:Christmas Eve Dinner is tomorrow!',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n'),
 };

@@ -1,6 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnDestroy, signal } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { CONTACT, EVENT, LINKS } from './config';
+import { CALENDAR, CONTACT, END_TIME, EVENT, LINKS, START_TIME } from './config';
 import { MusicService } from './music.service';
 
 @Component({
@@ -9,10 +9,46 @@ import { MusicService } from './music.service';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {
+export class App implements OnDestroy {
   protected readonly event = EVENT;
   protected readonly links = LINKS;
   protected readonly contact = CONTACT;
+  protected readonly googleCal = CALENDAR.google;
+
+  private readonly now = signal(Date.now());
+  private readonly tick = window.setInterval(() => this.now.set(Date.now()), 1000);
+  protected readonly countdown = computed(() => {
+    const ms = START_TIME - this.now();
+    if (ms <= 0) return { over: true, live: this.now() < END_TIME, parts: [] as { n: string; l: string }[] };
+    const t = Math.floor(ms / 1000);
+    const p2 = (n: number) => String(n).padStart(2, '0');
+    return {
+      over: false,
+      live: false,
+      parts: [
+        { n: String(Math.floor(t / 86400)), l: 'Days' },
+        { n: p2(Math.floor((t % 86400) / 3600)), l: 'Hours' },
+        { n: p2(Math.floor((t % 3600) / 60)), l: 'Minutes' },
+        { n: p2(t % 60), l: 'Seconds' },
+      ],
+    };
+  });
+
+  ngOnDestroy(): void {
+    clearInterval(this.tick);
+  }
+
+  protected downloadIcs(): void {
+    const blob = new Blob([CALENDAR.ics()], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'christmas-eve-dinner.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
   protected readonly music = inject(MusicService);
   protected readonly mapSrc = inject(DomSanitizer).bypassSecurityTrustResourceUrl(LINKS.embed);
   protected readonly opened = signal(false);
